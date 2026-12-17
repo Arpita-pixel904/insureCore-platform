@@ -4,14 +4,14 @@
 
 ## Tech Stack
 - **Frontend:** Next.js 15, React 19 (App Router), TypeScript, Tailwind CSS
-- **Backend:** Node.js, Express.js (REST APIs, modular architecture)
+- **Backend:** Node.js, Express.js (ES Modules, REST APIs, Zod validation)
 - **Analytics Service:** Python, FastAPI
 - **Database:** PostgreSQL
 - **DevOps & Docs:** Docker, GitHub Actions CI/CD, OpenAPI/Swagger
 
 ## Assessment Progress
 - [x] Assessment 01 — Insurance frontend
-- [ ] Assessment 02 — Insurance backend APIs
+- [x] Assessment 02 — Insurance backend APIs
 - [ ] Assessment 03 — Insurance database
 - [ ] Assessment 04 — Insurance access security
 - [ ] Assessment 05 — FastAPI claims analytics
@@ -26,7 +26,8 @@
 - [ ] Assessment 14 — Security & audit hardening
 - [ ] Assessment 15 — InsureCore final review & submission
 
-## Run Frontend Locally
+## Run Locally
+### Frontend
 ```cmd
 cd frontend
 npm install

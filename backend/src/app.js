@@ -1,0 +1,28 @@
+import express from "express";
+import cors from "cors";
+import quotesRouter from "./routes/quotes.js";
+import policiesRouter from "./routes/policies.js";
+import endorsementsRouter from "./routes/endorsements.js";
+import claimsRouter from "./routes/claims.js";
+import settlementsRouter from "./routes/settlements.js";
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", service: "insurecore-backend" });
+});
+
+app.use("/api/quotes", quotesRouter);
+app.use("/api/policies", policiesRouter);
+app.use("/api/endorsements", endorsementsRouter);
+app.use("/api/claims", claimsRouter);
+app.use("/api/settlements", settlementsRouter);
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
+export default app;
