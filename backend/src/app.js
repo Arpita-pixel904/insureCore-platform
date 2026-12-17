@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import authRouter from "./routes/auth.js";
 import quotesRouter from "./routes/quotes.js";
 import policiesRouter from "./routes/policies.js";
 import endorsementsRouter from "./routes/endorsements.js";
@@ -15,6 +16,7 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "insurecore-backend" });
 });
 
+app.use("/api/auth", authRouter);
 app.use("/api/quotes", quotesRouter);
 app.use("/api/policies", policiesRouter);
 app.use("/api/endorsements", endorsementsRouter);

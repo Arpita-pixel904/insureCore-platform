@@ -4,7 +4,7 @@
 
 ## Tech Stack
 - **Frontend:** Next.js 15, React 19 (App Router), TypeScript, Tailwind CSS
-- **Backend:** Node.js, Express.js (ES Modules, REST APIs, Zod validation, `pg` Pool)
+- **Backend:** Node.js, Express.js (ES Modules, REST APIs, Zod, JWT + RBAC, `pg` Pool)
 - **Analytics Service:** Python, FastAPI
 - **Database:** PostgreSQL
 - **DevOps & Docs:** Docker, GitHub Actions CI/CD, OpenAPI/Swagger
@@ -13,7 +13,7 @@
 - [x] Assessment 01 — Insurance frontend
 - [x] Assessment 02 — Insurance backend APIs
 - [x] Assessment 03 — Insurance database
-- [ ] Assessment 04 — Insurance access security
+- [x] Assessment 04 — Insurance access security
 - [ ] Assessment 05 — FastAPI claims analytics
 - [ ] Assessment 06 — Claims workflow engine
 - [ ] Assessment 07 — Insurance integrations
@@ -26,9 +26,5 @@
 - [ ] Assessment 14 — Security & audit hardening
 - [ ] Assessment 15 — InsureCore final review & submission
 
-## Run Locally
-### Frontend
-```cmd
-cd frontend
-npm install
-npm run dev
+## Repository
+- **GitHub:** https://github.com/Arpita-pixel904/insureCore-platform.git

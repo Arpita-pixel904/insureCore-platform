@@ -1,4 +1,5 @@
 export const db = {
+  users: [],
   policies: [
     {
       id: "pol-1",
