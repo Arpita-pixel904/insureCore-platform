@@ -1,0 +1,142 @@
+openapi: 3.0.3
+info:
+  title: InsureCore Backend API
+  version: 1.0.0
+  description: Digital Insurance Policy, Underwriting, Endorsements, Claims Workflow, and Settlements API.
+servers:
+  - url: http://localhost:5000
+    description: Local Development Server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is healthy
+  /api/auth/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fullName, email, password]
+              properties:
+                fullName: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 6 }
+                role:
+                  type: string
+                  enum: [customer, agent, underwriter, adjuster, admin]
+      responses:
+        "201": { description: User registered }
+        "409": { description: Email already registered }
+  /api/auth/login:
+    post:
+      summary: Login and receive JWT token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200": { description: Authenticated }
+        "401": { description: Invalid credentials }
+  /api/auth/me:
+    get:
+      summary: Get current authenticated user
+      security:
+        - bearerAuth: []
+      responses:
+        "200": { description: Current user profile }
+        "401": { description: Missing or invalid token }
+  /api/quotes:
+    get:
+      summary: List all quotes
+      responses:
+        "200": { description: Quotes list }
+    post:
+      summary: Generate a new underwriting quote
+      responses:
+        "201": { description: Quote created with risk score and estimated premium }
+  /api/policies:
+    get:
+      summary: List all policies
+      responses:
+        "200": { description: Policies list }
+    post:
+      summary: Create a new policy
+      responses:
+        "201": { description: Policy created }
+  /api/endorsements:
+    get:
+      summary: List all policy endorsements
+      responses:
+        "200": { description: Endorsements list }
+    post:
+      summary: Request a policy endorsement
+      responses:
+        "201": { description: Endorsement created }
+  /api/claims:
+    get:
+      summary: List all claims
+      responses:
+        "200": { description: Claims list }
+    post:
+      summary: File a new claim
+      responses:
+        "201": { description: Claim submitted }
+  /api/claims/{id}/status:
+    patch:
+      summary: Transition claim status (enforces state machine)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Claim transitioned }
+        "409": { description: Invalid state transition }
+  /api/claims/{id}/audit:
+    get:
+      summary: Get claim audit trail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Audit trail list }
+  /api/settlements:
+    get:
+      summary: List all settlements
+      responses:
+        "200": { description: Settlements list }
+    post:
+      summary: Schedule a settlement payout
+      responses:
+        "201": { description: Settlement scheduled }
+  /api/integrations/webhooks/payment:
+    post:
+      summary: Idempotent payment webhook receiver
+      responses:
+        "201": { description: Event processed }
+        "200": { description: Duplicate event ignored }
+  /api/integrations/analytics/summary:
+    get:
+      summary: Fetch claims analytics summary from FastAPI service
+      responses:
+        "200": { description: Analytics summary }
