@@ -4,7 +4,7 @@
 
 ## Tech Stack
 - **Frontend:** Next.js 15, React 19 (App Router), TypeScript, Tailwind CSS (Vercel)
-- **Backend:** Node.js, Express.js (Render, ES Modules, REST APIs, Zod, JWT + RBAC, `pg` Pool, Claims State Machine, Webhooks)
+- **Backend:** Node.js, Express.js (Render, ES Modules, REST APIs, Zod, JWT + RBAC, `pg` Pool, Claims State Machine, Webhooks, Security Hardening)
 - **Analytics Service:** Python, FastAPI (Render, Pydantic, Pytest, Auto Swagger UI)
 - **Database:** PostgreSQL
 - **DevOps & Docs:** Docker Compose, Git Governance, GitHub Actions CI/CD, OpenAPI 3.0
@@ -23,7 +23,7 @@
 - [x] Assessment 11 — Insurance testing suite
 - [x] Assessment 12 — Insurance API documentation
 - [x] Assessment 13 — Insurance deployment
-- [ ] Assessment 14 — Security & audit hardening
+- [x] Assessment 14 — Security & audit hardening
 - [ ] Assessment 15 — InsureCore final review & submission
 
 ## Repository
