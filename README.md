@@ -19,7 +19,7 @@
 - [x] Assessment 07 — Insurance integrations
 - [x] Assessment 08 — Docker stack
 - [x] Assessment 09 — Git change governance
-- [ ] Assessment 10 — Insurance CI/CD
+- [x] Assessment 10 — Insurance CI/CD
 - [ ] Assessment 11 — Insurance testing suite
 - [ ] Assessment 12 — Insurance API documentation
 - [ ] Assessment 13 — Insurance deployment
