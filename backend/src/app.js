@@ -6,6 +6,7 @@ import policiesRouter from "./routes/policies.js";
 import endorsementsRouter from "./routes/endorsements.js";
 import claimsRouter from "./routes/claims.js";
 import settlementsRouter from "./routes/settlements.js";
+import integrationsRouter from "./routes/integrations.js";
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use("/api/policies", policiesRouter);
 app.use("/api/endorsements", endorsementsRouter);
 app.use("/api/claims", claimsRouter);
 app.use("/api/settlements", settlementsRouter);
+app.use("/api/integrations", integrationsRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
