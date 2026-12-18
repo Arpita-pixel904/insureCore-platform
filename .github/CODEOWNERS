@@ -1,0 +1,8 @@
+# Default owners for InsureCore repository
+* @Arpita-pixel904
+
+# Critical paths
+/database/ @Arpita-pixel904
+/backend/src/middleware/ @Arpita-pixel904
+/backend/src/services/claimsWorkflow.js @Arpita-pixel904
+/docker-compose.yml @Arpita-pixel904

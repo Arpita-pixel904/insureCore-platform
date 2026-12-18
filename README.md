@@ -7,7 +7,7 @@
 - **Backend:** Node.js, Express.js (ES Modules, REST APIs, Zod, JWT + RBAC, `pg` Pool, Claims State Machine, Webhooks)
 - **Analytics Service:** Python, FastAPI (Pydantic, Pytest)
 - **Database:** PostgreSQL
-- **DevOps & Docs:** Docker Compose, GitHub Actions CI/CD, OpenAPI/Swagger
+- **DevOps & Docs:** Docker Compose, Git Governance, GitHub Actions CI/CD, OpenAPI/Swagger
 
 ## Assessment Progress
 - [x] Assessment 01 — Insurance frontend
@@ -18,7 +18,7 @@
 - [x] Assessment 06 — Claims workflow engine
 - [x] Assessment 07 — Insurance integrations
 - [x] Assessment 08 — Docker stack
-- [ ] Assessment 09 — Git change governance
+- [x] Assessment 09 — Git change governance
 - [ ] Assessment 10 — Insurance CI/CD
 - [ ] Assessment 11 — Insurance testing suite
 - [ ] Assessment 12 — Insurance API documentation
@@ -26,6 +26,5 @@
 - [ ] Assessment 14 — Security & audit hardening
 - [ ] Assessment 15 — InsureCore final review & submission
 
-## Run with Docker
-```cmd
-docker compose up --build
+## Repository
+- **GitHub:** https://github.com/Arpita-pixel904/insureCore-platform.git
